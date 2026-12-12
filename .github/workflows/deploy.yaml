@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
-  HUGO_VERSION: 0.172.0
+  HUGO_VERSION: 0.172.1
   NODE_VERSION: '24'
 
 jobs:
