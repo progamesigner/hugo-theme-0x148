@@ -41,16 +41,11 @@ module.exports = (env, options) => {
                 postcssOptions: {
                   plugins: [
                     require('cssnano')({
-                      preset: [
-                        'default',
-                        {
-                          autoprefixer: {
-                          },
-                          discardComments: {
-                            removeAll: !isProd
-                          }
+                      options: {
+                        discardComments: {
+                          removeAll: !isProd
                         }
-                      ]
+                      }
                     })
                   ]
                 }
