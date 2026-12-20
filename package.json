@@ -15,18 +15,19 @@
     "build": "npx webpack-cli --mode development",
     "build:prod": "npx webpack-cli --mode production",
     "build:watch": "npx webpack-cli --mode development --watch",
-    "deploy": "wrangler deploy",
+    "deploy": "cf build && cf deploy --prebuilt",
     "deploy:prod": "npm run build:prod && npm run hugo:prod",
     "hugo": "hugo --buildDrafts --buildFuture --environment development --source docs --themesDir .. --theme .",
     "hugo:prod": "hugo --environment production --enableGitInfo --minify --source docs --themesDir .. --theme .",
     "hugo:watch": "hugo serve --buildDrafts --buildFuture --environment development --source docs --themesDir .. --theme .",
     "build:dev": "npm run build && npm run hugo",
-    "preview": "wrangler dev --local"
+    "preview": "cf dev"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
     "babel-loader": "^8.2.3",
     "bulma": "^0.9.3",
+    "cf": "^1.2.0",
     "clipboard": "^2.0.10",
     "css-loader": "^6.7.1",
     "cssnano": "^10.1.1",
@@ -37,7 +38,7 @@
     "sass-loader": "^12.6.0",
     "webpack": "^5.111.1",
     "webpack-cli": "^4.9.2",
-    "wrangler": "^4.165.0"
+    "wrangler": "^4.176.0"
   },
   "overrides": {
     "css-what": "6.0.1"
