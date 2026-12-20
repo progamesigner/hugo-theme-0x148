@@ -61,7 +61,11 @@ npm run preview       # serve docs/public/ with cf dev
 npm run build:dev     # development assets and drafts
 ```
 
-GitHub Actions runs `cf build` and deploys the site with `.github/workflows/deploy.yaml`, which also pins the Hugo and Node.js versions. A push to `main` deploys to production. A push to any other branch uploads a preview version under an alias named after the branch, and the run summary shows its URL. The workflow needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. `cloudflare.config.ts` sets the custom domain to `theme.0x148.com`, turns off the production `workers.dev` URL, and keeps preview URLs on.
+GitHub Actions runs the checks in `checks.yaml` before `deploy.yaml` uploads a preview for every branch push, including `main`. The run summary shows the preview URL. Dependabot only runs checks and builds. Cloudflare credentials are available only to the upload and production deployment steps.
+
+Push a SemVer `v*` tag to run `release.yaml`. The tag must match the root `VERSION` file (currently `1.3.6`, without `v`); the theme remains a Go module and has no package version. The same commit must already have a successful `main` push workflow. The workflow verifies that run and the remote tag before publishing a GitHub Release. Stable releases such as `v1.2.3` call the production job in `deploy.yaml`; prereleases such as `v1.2.3-rc.1` only publish on GitHub. If deployment fails, rerun the original tag workflow.
+
+The deploy jobs run `cf build --mode preview` and `cf workers versions create --prebuilt --mode preview --preview-alias` for previews, and `cf build --mode production` and `cf deploy --prebuilt --mode production` for production, from the repository root. The workflow needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. `cloudflare.config.ts` sets the custom domain to `theme.0x148.com`, turns off the production `workers.dev` URL, and keeps preview URLs on.
 
 ## License
 
