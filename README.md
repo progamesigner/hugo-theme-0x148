@@ -52,7 +52,7 @@ If you find a bug or want to request a new feature, feel free to open an issue.
 
 ## Deploying to Cloudflare
 
-The demo site at <https://theme.0x148.com> runs on Cloudflare Workers with static assets and no Worker script. `wrangler.config.ts` tells `cf build` to package `docs/public/` and Cloudflare returns the nearest Hugo `404.html` for unknown paths.
+The demo site at <https://theme.0x148.com> runs on Cloudflare Workers with static assets and no Worker script. `vite.config.mts` uses Cloudflare Vite plugin 2.x to package `docs/public/` and Cloudflare returns the nearest Hugo `404.html` for unknown paths.
 
 ```sh
 npm ci
