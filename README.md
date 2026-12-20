@@ -61,7 +61,11 @@ npm run preview       # serve docs/public/ with wrangler dev, no remote calls
 npm run build:dev     # development assets and drafts
 ```
 
-GitHub Actions deploys the site with `.github/workflows/deploy.yaml`, which also pins the Hugo and Node.js versions. A push to `main` deploys to production. A push to any other branch uploads a preview version under an alias named after the branch, and the run summary shows its URL. The workflow needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The custom domain `theme.0x148.com` is set under the Worker's Settings > Domains & Routes. `wrangler.jsonc` turns off the production `workers.dev` URL and keeps preview URLs on.
+GitHub Actions deploys the site with `.github/workflows/deploy.yaml`, which also pins the Hugo and Node.js versions. Branch pushes upload a preview under the branch alias, including on `main`. The run summary shows the URL. Dependabot skips uploads.
+
+Push a `v*` tag to publish a GitHub Release after the checks pass. Use semantic versioning. Stable tags such as `v1.2.3` deploy to production. Prerelease tags such as `v1.2.3-alpha.1`, `v1.2.3-beta` and `v1.2.3-rc.1` publish a prerelease without deploying. If deployment fails, rerun the original tag workflow.
+
+The workflow needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The custom domain `theme.0x148.com` is set under the Worker's Settings > Domains & Routes. `wrangler.jsonc` turns off the production `workers.dev` URL and keeps preview URLs on.
 
 ## License
 
