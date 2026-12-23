@@ -1,9 +1,10 @@
+---
 name: Deploy
 
 on:
   push:
     branches:
-    - "**"
+    - '**'
   workflow_call:
     inputs:
       production:
@@ -23,18 +24,20 @@ permissions:
   contents: read
 
 env:
-  HUGO_VERSION: 0.172.3
-  NODE_VERSION: "24"
-  DO_NOT_TRACK: "1"
+  HUGO_VERSION: 0.173.0
+  NODE_VERSION: '24'
+  DO_NOT_TRACK: '1'
 
 jobs:
   checks:
-    if: github.event_name == 'push' && github.ref_type == 'branch' && !github.event.deleted
+    if: github.event_name == 'push' && github.ref_type == 'branch' && 
+      !github.event.deleted
     uses: ./.github/workflows/checks.yaml
 
   preview:
     needs: checks
-    if: github.event_name == 'push' && github.ref_type == 'branch' && !github.event.deleted && github.actor != 'dependabot[bot]'
+    if: github.event_name == 'push' && github.ref_type == 'branch' && 
+      !github.event.deleted && github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -76,7 +79,8 @@ jobs:
         echo "Preview: ${url:-see the log above}" >> "$GITHUB_STEP_SUMMARY"
 
   production:
-    if: inputs.production && github.event_name == 'push' && github.ref_type == 'tag' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted
+    if: inputs.production && github.event_name == 'push' && github.ref_type == 
+      'tag' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
