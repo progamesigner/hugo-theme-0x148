@@ -52,4 +52,21 @@
         overflow-wrap: anywhere;
         white-space: pre-wrap;
     }
+
+    @include mobile {
+        .license-row {
+            position: relative;
+            display: block;
+        }
+
+        summary {
+            padding-right: 6rem;
+        }
+
+        .license-row > a {
+            position: absolute;
+            top: 1rem;
+            right: 0;
+        }
+    }
 }
