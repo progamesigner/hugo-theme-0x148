@@ -1,0 +1,55 @@
+.theme-licenses {
+    .license-row {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        border-bottom: 1px solid $border;
+    }
+
+    .license-row > a {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .license-summary {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.5rem;
+        max-width: calc(100% - 1.25rem);
+    }
+
+    strong {
+        min-width: 0;
+    }
+
+    .license-meta {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: baseline;
+        gap: 0.5rem;
+        white-space: nowrap;
+    }
+
+    details {
+        flex: 1;
+        min-width: 0;
+        padding: 1rem 0;
+    }
+
+    summary {
+        cursor: pointer;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
+    pre {
+        padding-left: 1.0625rem;
+        background-color: transparent;
+        color: inherit;
+        font-family: $family-code;
+        overflow: visible;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+}

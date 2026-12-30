@@ -1,0 +1,3 @@
+{{ with .Site.GetPage "/licenses" }}
+    <p class="has-text-centered"><a href="{{ .RelPermalink }}">{{ i18n "footer_licenses" }}</a></p>
+{{ end }}

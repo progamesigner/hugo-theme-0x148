@@ -9,7 +9,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/0x148/0x148-hugo-theme.git"
+    "url": "git+https://github.com/progamesigner/hugo-theme-0x148.git"
   },
   "scripts": {
     "build": "npx webpack-cli --mode development",

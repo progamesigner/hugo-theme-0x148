@@ -1,0 +1,19 @@
+<div class="theme-licenses">
+    {{ range (resources.Get "licenses.json").Content | transform.Unmarshal }}
+        <div class="license-row">
+            <details>
+                <summary>
+                    <span class="license-summary">
+                        <strong>{{ .name | htmlEscape | replaceRE "([/-])" "$1<wbr>" | safeHTML }}</strong>
+                        <span class="license-meta">
+                            {{ with .version }}<span class="is-size-7">{{ . }}</span>{{ end }}
+                            <span class="tag">{{ .identifier }}</span>
+                        </span>
+                    </span>
+                </summary>
+                <pre lang="en">{{ .text }}</pre>
+            </details>
+            <a href="{{ .github }}">GitHub ↗</a>
+        </div>
+    {{ end }}
+</div>
