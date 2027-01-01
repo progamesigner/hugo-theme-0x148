@@ -24,7 +24,7 @@ permissions:
   contents: read
 
 env:
-  HUGO_VERSION: 0.173.2
+  HUGO_VERSION: 0.174.0
   NODE_VERSION: '24'
   DO_NOT_TRACK: '1'
 
